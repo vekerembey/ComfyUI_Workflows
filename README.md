@@ -1,6 +1,6 @@
 # ComfyUI Workflows
 
-![ComfyUI Workflows](https://github.com/vekerembey/ComfyUI_Workflows/blob/main/kapak.png?raw=true)
+![ComfyUI Workflows]( kapak.png )
 
 ComfyUI eğitimlerimde kullandığım 11 iş akışını burada paylaşıyorum. Metinden görsel üretebilir, bir görseli referans alarak düzenleme yapabilir, sesli video oluşturabilir, arka plan kaldırabilir veya bir ses örneğiyle metin seslendirebilirsiniz. Her iş akışı bağımsız bir JSON dosyasıdır.
 
