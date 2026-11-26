@@ -1,0 +1,575 @@
+{
+  "id": "21b3850c-1f26-4a92-9ba2-47900b124fab",
+  "revision": 0,
+  "last_node_id": 23,
+  "last_link_id": 25,
+  "nodes": [
+    {
+      "id": 5,
+      "type": "AILab_LoadImage",
+      "pos": [
+        -1623.349396402634,
+        69.59291553796463
+      ],
+      "size": [
+        322.88945261430524,
+        758.6438650520885
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "WIDTH",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "HEIGHT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "a1ca256ce5ef3d2d990935415bad76c4269aa80d",
+        "Node name for S&R": "AILab_LoadImage",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "widgets_values": [
+        "",
+        "ComfyUI_00003.png",
+        "lanczos",
+        0,
+        1,
+        "longest_side",
+        0,
+        "image"
+      ],
+      "widgets_values_named": {
+        "image_path_or_URL": "",
+        "image": "ComfyUI_00003.png",
+        "upscale_method": "lanczos",
+        "megapixels": 0,
+        "scale_by": 1,
+        "resize_mode": "longest_side",
+        "size": 0,
+        "upload": "image"
+      },
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 7,
+      "type": "MarkdownNote",
+      "pos": [
+        -2863.6408432558055,
+        -65.37437186057387
+      ],
+      "size": [
+        463.53643452803703,
+        883.5817582421541
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Gerekli Dosyalar",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.1",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Guide: [ComfyUI-RMBG](https://github.com/1038lab/ComfyUI-RMBG)\n\n## Model Links\n\n- [Hugging Face: 1038lab/MultiMatte](https://huggingface.co/1038lab/MultiMatte)\n\n**RMBG / MultiMatte** *(auto-downloads on first run, or download manually — pick one)*\n\n- [MultiMatte-bf16.safetensors](https://huggingface.co/1038lab/MultiMatte/resolve/main/MultiMatte-bf16.safetensors) *(1.57 GB, default)*\n- [MultiMatte-fp8.safetensors](https://huggingface.co/1038lab/MultiMatte/resolve/main/MultiMatte-fp8.safetensors) *(0.84 GB, low VRAM)*\n- [MultiMatte.safetensors](https://huggingface.co/1038lab/MultiMatte/resolve/main/MultiMatte.safetensors) *(3.13 GB, full FP32)*\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   └── 📂 RMBG/\n│       └── 📂 MultiMatte/\n│           └── MultiMatte-bf16.safetensors   # or fp8 / MultiMatte.safetensors\n```\n\n## Prompt & Node Settings\n\n- **Text-guided or Auto**: Enter an English description in **`prompt`** (e.g., `flowing hair`, `glass bottle`, `woman in red`, `wedding veil`) to extract a specific target, or leave **`prompt`** empty to automatically matte the main foreground subject.\n- **Soft Hair-Level Edges**: Enable **`refine_foreground`** to prevent dark or colored fringes on fine hairs and semi-transparent edges; enable **`unload_model`** to free VRAM immediately after execution.\n\n## Report Issue\n\nNote: Please update ComfyUI ([guide](https://docs.comfy.org/installation/update_comfyui)) and **ComfyUI-RMBG** to the latest version first.\n\n- Node / Workflow issues: [ComfyUI-RMBG/issues](https://github.com/1038lab/ComfyUI-RMBG/issues)"
+      ],
+      "widgets_values_named": {
+        "text": "Guide: [ComfyUI-RMBG](https://github.com/1038lab/ComfyUI-RMBG)\n\n## Model Links\n\n- [Hugging Face: 1038lab/MultiMatte](https://huggingface.co/1038lab/MultiMatte)\n\n**RMBG / MultiMatte** *(auto-downloads on first run, or download manually — pick one)*\n\n- [MultiMatte-bf16.safetensors](https://huggingface.co/1038lab/MultiMatte/resolve/main/MultiMatte-bf16.safetensors) *(1.57 GB, default)*\n- [MultiMatte-fp8.safetensors](https://huggingface.co/1038lab/MultiMatte/resolve/main/MultiMatte-fp8.safetensors) *(0.84 GB, low VRAM)*\n- [MultiMatte.safetensors](https://huggingface.co/1038lab/MultiMatte/resolve/main/MultiMatte.safetensors) *(3.13 GB, full FP32)*\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   └── 📂 RMBG/\n│       └── 📂 MultiMatte/\n│           └── MultiMatte-bf16.safetensors   # or fp8 / MultiMatte.safetensors\n```\n\n## Prompt & Node Settings\n\n- **Text-guided or Auto**: Enter an English description in **`prompt`** (e.g., `flowing hair`, `glass bottle`, `woman in red`, `wedding veil`) to extract a specific target, or leave **`prompt`** empty to automatically matte the main foreground subject.\n- **Soft Hair-Level Edges**: Enable **`refine_foreground`** to prevent dark or colored fringes on fine hairs and semi-transparent edges; enable **`unload_model`** to free VRAM immediately after execution.\n\n## Report Issue\n\nNote: Please update ComfyUI ([guide](https://docs.comfy.org/installation/update_comfyui)) and **ComfyUI-RMBG** to the latest version first.\n\n- Node / Workflow issues: [ComfyUI-RMBG/issues](https://github.com/1038lab/ComfyUI-RMBG/issues)"
+      },
+      "color": "#38291f",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 9,
+      "type": "AILab_MultiMatte",
+      "pos": [
+        -1291.8614429657716,
+        -70.8121384237199
+      ],
+      "size": [
+        340,
+        302.40505396168453
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 7
+        },
+        {
+          "name": "prompt",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "MASK_IMAGE",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "a1ca256ce5ef3d2d990935415bad76c4269aa80d",
+        "Node name for S&R": "AILab_MultiMatte",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "widgets_values": [
+        "MultiMatte-fp8 (0.84GB)",
+        "",
+        0,
+        0,
+        false,
+        false,
+        true,
+        "Alpha",
+        "#222222"
+      ],
+      "widgets_values_named": {
+        "model": "MultiMatte-fp8 (0.84GB)",
+        "prompt": "",
+        "mask_blur": 0,
+        "mask_offset": 0,
+        "invert_output": false,
+        "refine_foreground": false,
+        "unload_model": true,
+        "background": "Alpha",
+        "background_color": "#222222"
+      },
+      "color": "#222e40",
+      "bgcolor": "#364254"
+    },
+    {
+      "id": 10,
+      "type": "AILab_Preview",
+      "pos": [
+        -939.8614429657716,
+        -70.8121384237199
+      ],
+      "size": [
+        1220.6761840476272,
+        950.3598355461731
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            25
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "a1ca256ce5ef3d2d990935415bad76c4269aa80d",
+        "Node name for S&R": "AILab_Preview",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 11,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -1621.8629601223934,
+        -70.8121384237199
+      ],
+      "size": [
+        318.00151715662173,
+        88
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "PROMPT",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.1",
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "ue_properties": {
+          "version": "8.0.1",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        }
+      },
+      "widgets_values": [
+        "woman"
+      ],
+      "widgets_values_named": {
+        "value": "woman"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 19,
+      "type": "SaveImage",
+      "pos": [
+        303.0911835388553,
+        329.45037210230623
+      ],
+      "size": [
+        571.3411731760589,
+        544.3150589898653
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "ComfyUI_Masked"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ComfyUI_Masked"
+      }
+    },
+    {
+      "id": 20,
+      "type": "MaskToImage",
+      "pos": [
+        300.5130365597148,
+        256.36920089776925
+      ],
+      "size": [
+        193.2779296875,
+        26
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "MaskToImage"
+      }
+    },
+    {
+      "id": 21,
+      "type": "SaveImage",
+      "pos": [
+        302.1348124057444,
+        -66.13396792430889
+      ],
+      "size": [
+        569.9898674667493,
+        357.98986746674933
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "ComfyUI_NoBG"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ComfyUI_NoBG"
+      }
+    },
+    {
+      "id": 23,
+      "type": "Note",
+      "pos": [
+        -2375.900064006835,
+        -71.63410225490607
+      ],
+      "size": [
+        666.0624332618211,
+        888.5562590579618
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "BAŞLARKEN ÖNEMLİ BİLGİLER #0",
+      "properties": {},
+      "widgets_values": [
+        "Merhaba, ben Kerem. Bu Workflow ComfyUI eğitiminin bir parçası olarak kullanıcılara kolaylık sağlaması amacıyla hazırlanmıştır. Lütfen aşağıdaki bilgilere göz atın:\n\nGİRİŞ:\nComfyUI eğitim videoları YouTube kanalımda mevcuttur. Temel eğitimi ve kavramları öğrendikten sonra kendinize göre özelleştirip kullanabilirsiniz.\n\nKULLANILAN MODELLER\n\nÖNEMLİ NOT: Bu sahne üzerinden yüksek kalitede arkaplan silme ve maskeleme işlemi yapabilirsiniz. Gerekli düğümü (MultiMatte) kurun ve modelleri indirip gerekli klasöre \"ComfyUI > models > RMBG > MultiMatte > \" kopyalayın. Görsel yükleyin, \"Prompt\" kısmından modelin odaklanmasını istediğiniz şeyi belirtebilirsiniz - Mesela \"woman\" veya \"t-shirt\" gibi. (Boş da bırakabilirsiniz).\n\nHem arkaplansız hali hem de maskeli hali ayrı ayrı kaydedilmektedir.\n\n---------- #ÖNEMLİ ----------\n\nEğer sahnede eksik bir şey varsa şöyle ilerleyin:\n\nModel linklerini internetten araştırıp bulunuz. Zaten HuggingFace üzerinden veya CivitAI üzerinden hepsini bulursunuz.\n\nComfyUI Manager kurulumunu Custom Node videosunda anlatmıştım. Manager üzerinden \"Channel: Default\" seçip \"Install Missing Custom Nodes\" yaparak eksik Node'ları kurabilirsiniz. Sonra yeniden başlatın.\n\nYouTube / Instagram: @vekerembey\n\nYapay zekayı etik, ahlaki ve yasal sınırlar çerçevesinde kullanınız.\n\nTeşekkürler."
+      ],
+      "widgets_values_named": {
+        "text": "Merhaba, ben Kerem. Bu Workflow ComfyUI eğitiminin bir parçası olarak kullanıcılara kolaylık sağlaması amacıyla hazırlanmıştır. Lütfen aşağıdaki bilgilere göz atın:\n\nGİRİŞ:\nComfyUI eğitim videoları YouTube kanalımda mevcuttur. Temel eğitimi ve kavramları öğrendikten sonra kendinize göre özelleştirip kullanabilirsiniz.\n\nKULLANILAN MODELLER\n\nÖNEMLİ NOT: Bu sahne üzerinden yüksek kalitede arkaplan silme ve maskeleme işlemi yapabilirsiniz. Gerekli düğümü (MultiMatte) kurun ve modelleri indirip gerekli klasöre \"ComfyUI > models > RMBG > MultiMatte > \" kopyalayın. Görsel yükleyin, \"Prompt\" kısmından modelin odaklanmasını istediğiniz şeyi belirtebilirsiniz - Mesela \"woman\" veya \"t-shirt\" gibi. (Boş da bırakabilirsiniz).\n\nHem arkaplansız hali hem de maskeli hali ayrı ayrı kaydedilmektedir.\n\n---------- #ÖNEMLİ ----------\n\nEğer sahnede eksik bir şey varsa şöyle ilerleyin:\n\nModel linklerini internetten araştırıp bulunuz. Zaten HuggingFace üzerinden veya CivitAI üzerinden hepsini bulursunuz.\n\nComfyUI Manager kurulumunu Custom Node videosunda anlatmıştım. Manager üzerinden \"Channel: Default\" seçip \"Install Missing Custom Nodes\" yaparak eksik Node'ları kurabilirsiniz. Sonra yeniden başlatın.\n\nYouTube / Instagram: @vekerembey\n\nYapay zekayı etik, ahlaki ve yasal sınırlar çerçevesinde kullanınız.\n\nTeşekkürler."
+      },
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    }
+  ],
+  "links": [
+    [
+      7,
+      5,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      8,
+      9,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      9,
+      1,
+      10,
+      1,
+      "MASK"
+    ],
+    [
+      10,
+      11,
+      0,
+      9,
+      1,
+      "STRING"
+    ],
+    [
+      23,
+      10,
+      1,
+      20,
+      0,
+      "MASK"
+    ],
+    [
+      24,
+      20,
+      0,
+      19,
+      0,
+      "IMAGE"
+    ],
+    [
+      25,
+      10,
+      0,
+      21,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5559917313495186,
+      "offset": [
+        3099.2974028598055,
+        879.8990418192536
+      ]
+    },
+    "frontendVersion": "1.59.11",
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "extensions": {
+    "seed_widgets": {}
+  },
+  "version": 0.4
+}

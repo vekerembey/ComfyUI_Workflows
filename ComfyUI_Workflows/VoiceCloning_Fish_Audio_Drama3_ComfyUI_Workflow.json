@@ -1,0 +1,657 @@
+{
+  "id": "f16e4a56-4a36-4740-afb9-c6d6d8630682",
+  "revision": 0,
+  "last_node_id": 12,
+  "last_link_id": 11,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        901.9002066115712,
+        43.3057024793382
+      ],
+      "size": [
+        560,
+        640
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Fish Audio Drama 3 · Ses klonlama\n\n### Dosyalar\n\n| Dosya | Klasör |\n|---|---|\n| `drama3_fp8experts_bf16.safetensors` (38,6 GB, özgün FP8 uzman ağırlıkları)<br>veya `drama3_int8experts_bf16.safetensors` (38,7 GB, 24 GB’tan az VRAM’e sahip kartlarda daha hızlı)<br>veya `drama3_w6a8experts_bf16.safetensors` (32,7 GB)<br>veya `drama3_w4a8experts_bf16.safetensors` (24,6 GB, üretim sırasında ses daha sık kesilir) | `models/diffusion_models` |\n| `drama3_codec.safetensors` | `models/vae` |\n| `qwen3_asr_1.7b_bf16.safetensors` (4,1 GB)<br>veya `qwen3_asr_0.6b_bf16.safetensors` (1,6 GB) | `models/asr` |\n\nDrama 3 modelini ve ses kodlayıcısını [Drama-3-ComfyUI](https://huggingface.co/PedroMarinhoDev/Drama-3-ComfyUI) sayfasından, konuşmayı metne dönüştüren modeli [Qwen3-ASR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Qwen3-ASR-ComfyUI) sayfasından indir.\n\n### Kullanım\n\n1. **Referans sesi yükleme (`Load Reference Audio`).** Temiz bir konuşma kaydı seç. Düğüm, baştaki ve sondaki sessizliği kırpar. Ardından `length` ile belirlenen süreye yakın bir duraklamada kaydı keser. Varsayılan süre 20 saniyedir. Fish Audio, 10–30 saniye önerir.\n2. **Konuşmayı metne dönüştürme (`Qwen3-ASR Transcribe`).** Bu düğüm, kayıtta söylenenleri yazıya döker ve metni **ses kodlama (`Drama 3 Encode Voice`)** düğümüne gönderir. Metni kendin yazmak istersen iki düğüm arasındaki bu bağlantıyı kaldır.\n3. **Ses üretme (`Drama 3 Generate`).** Seslendirmek istediğin metni buraya yaz. İç çekme `[sighs]`, gülme `[laughs]` veya fısıldama `[whispers]` gibi yönergeleri, sesin duyulmasını istediğin yere ekle.\n\n### Sesi kaydetme ve yeniden kullanma\n\n**Sesi kaydetme (`Save Drama 3 Voice`)** düğümünü seçip `Ctrl+M` ile etkinleştir. İş akışını bir kez çalıştır. Ses, `output/drama3_voices` klasörüne kaydedilir.\n\nSonraki kullanımlarda referans yükleme, konuşmayı metne dönüştürme ve ses kodlama düğümlerinin yerine **kayıtlı sesi yükleme (`Load Drama 3 Voice`)** düğümünü kullan.\n\n### Diyalog oluşturma\n\nİkinci konuşmacı için birer `Load Reference Audio` ve `Drama 3 Encode Voice` düğümü daha ekle. `Drama 3 Generate` düğümüne bir ses bağladığında yeni bir ses girişi açılır. İkinci sesi sıradaki girişe bağla. `voice0` ilk konuşmacıya, `voice1` ikinci konuşmacıya karşılık gelir.\n\nHer repliğin başına ilgili konuşmacının etiketini yaz:\n\n```text\n<|speaker:0|> Nerede kaldın?\n<|speaker:1|> Buradayım, şimdi geldim.\n```\n\n### Ayarlar\n\nFish Audio’nun Drama 3 demosunda varsayılan değerler `temperature = 1.0`, `top_p = 0.9` ve `top_k = 0` şeklindedir. `top_k = 0`, aday sayısına üst sınır koymaz. Fish Audio sunucusunun varsayılanı olan `top_k = 30`, konuşmanın duraklama sırasında kesilmesine yol açabilir. `temperature` veya `top_p` değerini düşürmek de bu olasılığı artırır.\n\n**Uzman ağırlıklarını RAM’de tutma (`experts: in RAM`)** seçeneği, 32 GB’lık uzman ağırlıklarını sistem belleğinde tutar ve kullanılanları ekran kartı belleğinde önbelleğe alır. `expert_cache_gb = 0`, boş VRAM’in tamamını önbellek için kullanır. RTX 3090 veya 4090’da işlem süresi kare başına yaklaşık **20–25 ms**’dir. Gerçek zamanlı oynatmada bir kare **46 ms** sürer.\n\n### Ses bitmeden kesilirse\n\nKonuşma metin bitmeden sessizliğe dönerse üretim durdurulur, sondaki sessizlik kırpılır ve konsolda bir uyarı görünür. Yeni bir rastgelelik değeriyle (`seed`) tekrar üretmek için iş akışını yeniden kuyruğa ekle.\n\nReferans ses olmadan bu durum sık görülür. Aynı referansla tekrar tekrar oluyorsa kaydın başka bir konuşma bölümünü dene."
+      ],
+      "widgets_values_named": {
+        "text": "## Fish Audio Drama 3 · Ses klonlama\n\n### Dosyalar\n\n| Dosya | Klasör |\n|---|---|\n| `drama3_fp8experts_bf16.safetensors` (38,6 GB, özgün FP8 uzman ağırlıkları)<br>veya `drama3_int8experts_bf16.safetensors` (38,7 GB, 24 GB’tan az VRAM’e sahip kartlarda daha hızlı)<br>veya `drama3_w6a8experts_bf16.safetensors` (32,7 GB)<br>veya `drama3_w4a8experts_bf16.safetensors` (24,6 GB, üretim sırasında ses daha sık kesilir) | `models/diffusion_models` |\n| `drama3_codec.safetensors` | `models/vae` |\n| `qwen3_asr_1.7b_bf16.safetensors` (4,1 GB)<br>veya `qwen3_asr_0.6b_bf16.safetensors` (1,6 GB) | `models/asr` |\n\nDrama 3 modelini ve ses kodlayıcısını [Drama-3-ComfyUI](https://huggingface.co/PedroMarinhoDev/Drama-3-ComfyUI) sayfasından, konuşmayı metne dönüştüren modeli [Qwen3-ASR-ComfyUI](https://huggingface.co/PedroMarinhoDev/Qwen3-ASR-ComfyUI) sayfasından indir.\n\n### Kullanım\n\n1. **Referans sesi yükleme (`Load Reference Audio`).** Temiz bir konuşma kaydı seç. Düğüm, baştaki ve sondaki sessizliği kırpar. Ardından `length` ile belirlenen süreye yakın bir duraklamada kaydı keser. Varsayılan süre 20 saniyedir. Fish Audio, 10–30 saniye önerir.\n2. **Konuşmayı metne dönüştürme (`Qwen3-ASR Transcribe`).** Bu düğüm, kayıtta söylenenleri yazıya döker ve metni **ses kodlama (`Drama 3 Encode Voice`)** düğümüne gönderir. Metni kendin yazmak istersen iki düğüm arasındaki bu bağlantıyı kaldır.\n3. **Ses üretme (`Drama 3 Generate`).** Seslendirmek istediğin metni buraya yaz. İç çekme `[sighs]`, gülme `[laughs]` veya fısıldama `[whispers]` gibi yönergeleri, sesin duyulmasını istediğin yere ekle.\n\n### Sesi kaydetme ve yeniden kullanma\n\n**Sesi kaydetme (`Save Drama 3 Voice`)** düğümünü seçip `Ctrl+M` ile etkinleştir. İş akışını bir kez çalıştır. Ses, `output/drama3_voices` klasörüne kaydedilir.\n\nSonraki kullanımlarda referans yükleme, konuşmayı metne dönüştürme ve ses kodlama düğümlerinin yerine **kayıtlı sesi yükleme (`Load Drama 3 Voice`)** düğümünü kullan.\n\n### Diyalog oluşturma\n\nİkinci konuşmacı için birer `Load Reference Audio` ve `Drama 3 Encode Voice` düğümü daha ekle. `Drama 3 Generate` düğümüne bir ses bağladığında yeni bir ses girişi açılır. İkinci sesi sıradaki girişe bağla. `voice0` ilk konuşmacıya, `voice1` ikinci konuşmacıya karşılık gelir.\n\nHer repliğin başına ilgili konuşmacının etiketini yaz:\n\n```text\n<|speaker:0|> Nerede kaldın?\n<|speaker:1|> Buradayım, şimdi geldim.\n```\n\n### Ayarlar\n\nFish Audio’nun Drama 3 demosunda varsayılan değerler `temperature = 1.0`, `top_p = 0.9` ve `top_k = 0` şeklindedir. `top_k = 0`, aday sayısına üst sınır koymaz. Fish Audio sunucusunun varsayılanı olan `top_k = 30`, konuşmanın duraklama sırasında kesilmesine yol açabilir. `temperature` veya `top_p` değerini düşürmek de bu olasılığı artırır.\n\n**Uzman ağırlıklarını RAM’de tutma (`experts: in RAM`)** seçeneği, 32 GB’lık uzman ağırlıklarını sistem belleğinde tutar ve kullanılanları ekran kartı belleğinde önbelleğe alır. `expert_cache_gb = 0`, boş VRAM’in tamamını önbellek için kullanır. RTX 3090 veya 4090’da işlem süresi kare başına yaklaşık **20–25 ms**’dir. Gerçek zamanlı oynatmada bir kare **46 ms** sürer.\n\n### Ses bitmeden kesilirse\n\nKonuşma metin bitmeden sessizliğe dönerse üretim durdurulur, sondaki sessizlik kırpılır ve konsolda bir uyarı görünür. Yeni bir rastgelelik değeriyle (`seed`) tekrar üretmek için iş akışını yeniden kuyruğa ekle.\n\nReferans ses olmadan bu durum sık görülür. Aynı referansla tekrar tekrar oluyorsa kaydın başka bir konuşma bölümünü dene."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "Drama3Loader",
+      "pos": [
+        1530.9952066115654,
+        98.52570247933843
+      ],
+      "size": [
+        360,
+        182
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "DRAMA3_MODEL",
+          "type": "DRAMA3_MODEL",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-workflow-encrypt",
+        "ver": "1.0.0",
+        "Node name for S&R": "Drama3Loader"
+      },
+      "widgets_values": [
+        "drama3_int8experts_bf16.safetensors",
+        "in RAM",
+        0,
+        "none",
+        0,
+        true
+      ],
+      "widgets_values_named": {
+        "model_name": "drama3_int8experts_bf16.safetensors",
+        "experts": "in RAM",
+        "expert_cache_gb": 0,
+        "second_gpu": "none",
+        "split_layer": 0,
+        "pin_experts": true
+      },
+      "color": "#422342",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 3,
+      "type": "Drama3CodecLoader",
+      "pos": [
+        1530.9952066115654,
+        338.5257024793379
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "DRAMA3_CODEC",
+          "type": "DRAMA3_CODEC",
+          "links": [
+            1,
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-workflow-encrypt",
+        "ver": "1.0.0",
+        "Node name for S&R": "Drama3CodecLoader"
+      },
+      "widgets_values": [
+        "drama3_codec.safetensors"
+      ],
+      "widgets_values_named": {
+        "codec_name": "drama3_codec.safetensors"
+      }
+    },
+    {
+      "id": 4,
+      "type": "Drama3LoadReferenceAudio",
+      "pos": [
+        1530.9952066115654,
+        458.5257024793384
+      ],
+      "size": [
+        360,
+        230
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            2,
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-workflow-encrypt",
+        "ver": "1.0.0",
+        "Node name for S&R": "Drama3LoadReferenceAudio"
+      },
+      "widgets_values": [
+        "robot_unitree.mp4",
+        "",
+        true,
+        "30 s"
+      ],
+      "widgets_values_named": {
+        "audio": "robot_unitree.mp4",
+        "upload": "",
+        "trim": true,
+        "length": "30 s"
+      },
+      "color": "#af3535",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 5,
+      "type": "Drama3EncodeVoice",
+      "pos": [
+        1930.9952066115654,
+        688.525702479339
+      ],
+      "size": [
+        380,
+        108
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "codec",
+          "type": "DRAMA3_CODEC",
+          "link": 1
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 2
+        },
+        {
+          "name": "transcript",
+          "type": "STRING",
+          "widget": {
+            "name": "transcript"
+          },
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "DRAMA3_VOICE",
+          "type": "DRAMA3_VOICE",
+          "links": [
+            5,
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-workflow-encrypt",
+        "ver": "1.0.0",
+        "Node name for S&R": "Drama3EncodeVoice"
+      },
+      "widgets_values": [
+        "Hello! This is the first test of Fish Audio Drama 3, running on two graphics cards in my own computer."
+      ],
+      "widgets_values_named": {
+        "transcript": "Hello! This is the first test of Fish Audio Drama 3, running on two graphics cards in my own computer."
+      }
+    },
+    {
+      "id": 6,
+      "type": "Drama3Generate",
+      "pos": [
+        1930.9952066115654,
+        98.52570247933843
+      ],
+      "size": [
+        372.2999999999997,
+        344
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "DRAMA3_MODEL",
+          "link": 4
+        },
+        {
+          "name": "voices.voice0",
+          "shape": 7,
+          "type": "DRAMA3_VOICE",
+          "link": 5
+        },
+        {
+          "name": "voices.voice1",
+          "shape": 7,
+          "type": "DRAMA3_VOICE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "DRAMA3_CODES",
+          "type": "DRAMA3_CODES",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-workflow-encrypt",
+        "ver": "1.0.0",
+        "Node name for S&R": "Drama3Generate"
+      },
+      "widgets_values": [
+        "[sighs] I told you this would happen. We should have left an hour ago. [laughs] But fine, I suppose a little adventure never hurt anyone.",
+        1,
+        "randomize",
+        1,
+        0.9,
+        0,
+        0,
+        true,
+        "one take per line",
+        0
+      ],
+      "widgets_values_named": {
+        "text": "[sighs] I told you this would happen. We should have left an hour ago. [laughs] But fine, I suppose a little adventure never hurt anyone.",
+        "seed": 1,
+        "control_after_generate": "randomize",
+        "temperature": 1,
+        "top_p": 0.9,
+        "top_k": 0,
+        "max_frames": 0,
+        "split_long_text": true,
+        "speakers": "one take per line",
+        "voice_guidance": 0
+      },
+      "color": "#008181",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 7,
+      "type": "Drama3Decode",
+      "pos": [
+        2353.657206611573,
+        99.85670247933842
+      ],
+      "size": [
+        260,
+        78
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "codec",
+          "type": "DRAMA3_CODEC",
+          "link": 6
+        },
+        {
+          "name": "codes",
+          "type": "DRAMA3_CODES",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-workflow-encrypt",
+        "ver": "1.0.0",
+        "Node name for S&R": "Drama3Decode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "widgets_values_named": {
+        "shorten_long_pauses": true
+      }
+    },
+    {
+      "id": 8,
+      "type": "Qwen3ASRLoader",
+      "pos": [
+        1530.9952066115654,
+        738.525702479339
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "QWEN3_ASR_MODEL",
+          "type": "QWEN3_ASR_MODEL",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-workflow-encrypt",
+        "ver": "1.0.0",
+        "Node name for S&R": "Qwen3ASRLoader"
+      },
+      "widgets_values": [
+        "qwen3_asr_1.7b_bf16.safetensors"
+      ],
+      "widgets_values_named": {
+        "model_name": "qwen3_asr_1.7b_bf16.safetensors"
+      }
+    },
+    {
+      "id": 9,
+      "type": "Qwen3ASRTranscribe",
+      "pos": [
+        1937.5952066115644,
+        489.32570247933853
+      ],
+      "size": [
+        359.0999999999999,
+        156
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "QWEN3_ASR_MODEL",
+          "link": 8
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "language",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-workflow-encrypt",
+        "ver": "1.0.0",
+        "Node name for S&R": "Qwen3ASRTranscribe"
+      },
+      "widgets_values": [
+        "English",
+        "",
+        4096
+      ],
+      "widgets_values_named": {
+        "language": "English",
+        "context": "",
+        "max_new_tokens": 4096
+      }
+    },
+    {
+      "id": 10,
+      "type": "Drama3SaveVoice",
+      "pos": [
+        2353.657206611573,
+        689.856702479339
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "voice",
+          "type": "DRAMA3_VOICE",
+          "link": 10
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfyui-workflow-encrypt",
+        "ver": "1.0.0",
+        "Node name for S&R": "Drama3SaveVoice"
+      },
+      "widgets_values": [
+        "drama3/voice"
+      ],
+      "widgets_values_named": {
+        "name": "drama3/voice"
+      },
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 11,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        2352.832413223144,
+        218.77240495867682
+      ],
+      "size": [
+        270,
+        136
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "SaveAudioAdvanced"
+      },
+      "widgets_values": [
+        "audio/ComfyUI",
+        "flac"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "audio/ComfyUI",
+        "format": "flac"
+      }
+    },
+    {
+      "id": 12,
+      "type": "Note",
+      "pos": [
+        180.84910661157048,
+        40.10580247933826
+      ],
+      "size": [
+        683.0595693851176,
+        1448.8767601765078
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "BAŞLARKEN ÖNEMLİ BİLGİLER #0",
+      "properties": {},
+      "widgets_values": [
+        "Merhaba, ben Kerem. Bu Workflow ComfyUI eğitiminin bir parçası olarak kullanıcılara kolaylık sağlaması amacıyla hazırlanmıştır. Lütfen aşağıdaki bilgilere göz atın:\n\nGİRİŞ:\nComfyUI eğitim videoları YouTube kanalımda mevcuttur. Temel eğitimi ve kavramları öğrendikten sonra kendinize göre özelleştirip kullanabilirsiniz.\n\nKULLANILAN MODELLER\n\nÖNEMLİ NOT: Bu sahne Fish Audio Drama 3 modelinin Ses klonlama özelliğini kullanmak amacıyla düzenlenmiştir. Sağ tarafta Türkçe'ye çevirdiğim resmi açıklamaları da ekliyorum. En sağda da Node sistemini görebilirsiniz.\n\n10 - 30 saniyelik temiz ses kaydını yükleyin, sesi klonlayın ve kaydedin. Sonra da diğer Workflow'da kullanın (Fish Audio Drama 3 Diyalog ve Ses Üretimi).\n\nDIFFUSION MODEL:\ndrama3_int8experts_bf16\n\nASR (Ses -> Metin)embedding:, qwen3_asr_1.7b_bf16 VE qwen3_asr_0.6b_bf16\n\nVAE:\ndrama3_codec\n\nASR klasörü yoksa models > asr olarak oluşturun içine de modelleri atın - 2 asr modeli de lazım.\n\n---------- #ÖNEMLİ ----------\n\nEğer sahnede eksik bir şey varsa şöyle ilerleyin:\n\nModel linklerini internetten araştırıp bulunuz. Zaten HuggingFace üzerinden veya CivitAI üzerinden hepsini bulursunuz.\n\nComfyUI Manager kurulumunu Custom Node videosunda anlatmıştım. Manager üzerinden \"Channel: Default\" seçip \"Install Missing Custom Nodes\" yaparak eksik Node'ları kurabilirsiniz. Sonra yeniden başlatın.\n\nModel isimleri uyuşmayabilir, klavyeden R tuşuna basarak dosyaları güncelleyin. Sağ tarafta yeşil uyarı mesajı göreceksiniz. Artık kendi modelinizi seçin.\n\nYouTube / Instagram: @vekerembey\n\nYapay zekayı etik, ahlaki ve yasal sınırlar çerçevesinde kullanınız.\n\nTeşekkürler."
+      ],
+      "widgets_values_named": {
+        "text": "Merhaba, ben Kerem. Bu Workflow ComfyUI eğitiminin bir parçası olarak kullanıcılara kolaylık sağlaması amacıyla hazırlanmıştır. Lütfen aşağıdaki bilgilere göz atın:\n\nGİRİŞ:\nComfyUI eğitim videoları YouTube kanalımda mevcuttur. Temel eğitimi ve kavramları öğrendikten sonra kendinize göre özelleştirip kullanabilirsiniz.\n\nKULLANILAN MODELLER\n\nÖNEMLİ NOT: Bu sahne Fish Audio Drama 3 modelinin Ses klonlama özelliğini kullanmak amacıyla düzenlenmiştir. Sağ tarafta Türkçe'ye çevirdiğim resmi açıklamaları da ekliyorum. En sağda da Node sistemini görebilirsiniz.\n\n10 - 30 saniyelik temiz ses kaydını yükleyin, sesi klonlayın ve kaydedin. Sonra da diğer Workflow'da kullanın (Fish Audio Drama 3 Diyalog ve Ses Üretimi).\n\nDIFFUSION MODEL:\ndrama3_int8experts_bf16\n\nASR (Ses -> Metin)embedding:, qwen3_asr_1.7b_bf16 VE qwen3_asr_0.6b_bf16\n\nVAE:\ndrama3_codec\n\nASR klasörü yoksa models > asr olarak oluşturun içine de modelleri atın - 2 asr modeli de lazım.\n\n---------- #ÖNEMLİ ----------\n\nEğer sahnede eksik bir şey varsa şöyle ilerleyin:\n\nModel linklerini internetten araştırıp bulunuz. Zaten HuggingFace üzerinden veya CivitAI üzerinden hepsini bulursunuz.\n\nComfyUI Manager kurulumunu Custom Node videosunda anlatmıştım. Manager üzerinden \"Channel: Default\" seçip \"Install Missing Custom Nodes\" yaparak eksik Node'ları kurabilirsiniz. Sonra yeniden başlatın.\n\nModel isimleri uyuşmayabilir, klavyeden R tuşuna basarak dosyaları güncelleyin. Sağ tarafta yeşil uyarı mesajı göreceksiniz. Artık kendi modelinizi seçin.\n\nYouTube / Instagram: @vekerembey\n\nYapay zekayı etik, ahlaki ve yasal sınırlar çerçevesinde kullanınız.\n\nTeşekkürler."
+      },
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    }
+  ],
+  "links": [
+    [
+      1,
+      3,
+      0,
+      5,
+      0,
+      "DRAMA3_CODEC"
+    ],
+    [
+      2,
+      4,
+      0,
+      5,
+      1,
+      "AUDIO"
+    ],
+    [
+      3,
+      9,
+      0,
+      5,
+      2,
+      "STRING"
+    ],
+    [
+      6,
+      3,
+      0,
+      7,
+      0,
+      "DRAMA3_CODEC"
+    ],
+    [
+      7,
+      6,
+      0,
+      7,
+      1,
+      "DRAMA3_CODES"
+    ],
+    [
+      8,
+      8,
+      0,
+      9,
+      0,
+      "QWEN3_ASR_MODEL"
+    ],
+    [
+      9,
+      4,
+      0,
+      9,
+      1,
+      "AUDIO"
+    ],
+    [
+      10,
+      5,
+      0,
+      10,
+      0,
+      "DRAMA3_VOICE"
+    ],
+    [
+      4,
+      2,
+      0,
+      6,
+      0,
+      "DRAMA3_MODEL"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      1,
+      "DRAMA3_VOICE"
+    ],
+    [
+      11,
+      7,
+      0,
+      11,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Ses Klonlama Alanı (Fish Audio Drama 3)",
+      "bounding": [
+        1502.2252066115689,
+        9.777702479338352,
+        1234.561245630696,
+        806.4015959855096
+      ],
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7513148009015777,
+      "offset": [
+        -64.61760661157052,
+        397.59739752066235
+      ]
+    },
+    "frontendVersion": "1.59.11",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

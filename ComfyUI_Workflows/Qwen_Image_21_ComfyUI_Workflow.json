@@ -1,0 +1,1168 @@
+{
+  "id": "9e7245ec-1b45-48cb-b02b-c1589922ae90",
+  "revision": 0,
+  "last_node_id": 156,
+  "last_link_id": 292,
+  "nodes": [
+    {
+      "id": 127,
+      "type": "UNETLoader",
+      "pos": [
+        1494.8192791858069,
+        663.2025802443086
+      ],
+      "size": [
+        360,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            282
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.41.2",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "qwen_image_2.1_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#008181",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 129,
+      "type": "CLIPLoader",
+      "pos": [
+        1492.1972803475069,
+        797.9585825677087
+      ],
+      "size": [
+        360,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            285
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.41.2",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3-vl-8b-heretic-1.3.0-int8convrot.safetensors",
+        "qwen_image",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3-vl-8b-heretic-1.3.0-int8convrot.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      },
+      "color": "#c09430",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 130,
+      "type": "VAELoader",
+      "pos": [
+        1492.1972803475069,
+        952.714584891109
+      ],
+      "size": [
+        360,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            267,
+            288
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.41.2",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_2.1_vae_bf16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+      },
+      "color": "#af3535",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 133,
+      "type": "EmptyFlux2LatentImage",
+      "pos": [
+        2985.680748186512,
+        676.2355351082073
+      ],
+      "size": [
+        300,
+        106
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 264
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 265
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            273
+          ]
+        }
+      ],
+      "title": "Empty Latent",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.41.2",
+        "Node name for S&R": "EmptyFlux2LatentImage"
+      },
+      "widgets_values": [
+        1024,
+        1536,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1024,
+        "height": 1536,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 134,
+      "type": "VAEDecode",
+      "pos": [
+        3568.268138644385,
+        695.088791229229
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 266
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 267
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            275
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.41.2",
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": 135,
+      "type": "ResolutionSelector",
+      "pos": [
+        2932.3331414069535,
+        659.7874199516049
+      ],
+      "size": [
+        270,
+        150
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            264
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            265
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.41.0",
+        "Node name for S&R": "ResolutionSelector"
+      },
+      "widgets_values": [
+        "2:3 (Portrait Photo)",
+        2,
+        16
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "2:3 (Portrait Photo)",
+        "megapixels": 2,
+        "multiple": 16
+      }
+    },
+    {
+      "id": 136,
+      "type": "SamplerER_SDE",
+      "pos": [
+        3542.274531598137,
+        1286.2998433523164
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            271
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0",
+        "Node name for S&R": "SamplerER_SDE"
+      },
+      "widgets_values": [
+        "ER-SDE",
+        3,
+        1,
+        1.1
+      ],
+      "widgets_values_named": {
+        "solver_type": "ER-SDE",
+        "max_stage": 3,
+        "eta": 1,
+        "s_noise": 1.1
+      }
+    },
+    {
+      "id": 137,
+      "type": "SamplerCustom",
+      "pos": [
+        3544.583112698051,
+        642.0494772238204
+      ],
+      "size": [
+        264.7203686418684,
+        454
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 289
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 283
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 284
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 271
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 272
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 273
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": []
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [
+            266
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0",
+        "Node name for S&R": "SamplerCustom"
+      },
+      "widgets_values": [
+        true,
+        1064148280858192,
+        "randomize",
+        3
+      ],
+      "widgets_values_named": {
+        "add_noise": true,
+        "noise_seed": 1064148280858192,
+        "control_after_generate": "randomize",
+        "cfg": 3
+      }
+    },
+    {
+      "id": 138,
+      "type": "BasicScheduler",
+      "pos": [
+        3542.3386597367366,
+        1138.788465375579
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 290
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            272
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0",
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        24,
+        1
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 24,
+        "denoise": 1
+      }
+    },
+    {
+      "id": 139,
+      "type": "SaveImageAdvanced",
+      "pos": [
+        3920.271179659103,
+        645.7978464762887
+      ],
+      "size": [
+        528.5967213727376,
+        496.7951023176852
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 275
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "SaveImageAdvanced"
+      },
+      "widgets_values": [
+        "ComfyUI",
+        "png",
+        "8-bit",
+        "sRGB",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ComfyUI",
+        "format": "png",
+        "format.bit_depth": "8-bit",
+        "format.input_color_space": "sRGB",
+        "format.channels": "auto"
+      }
+    },
+    {
+      "id": 145,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        1958.9661798139741,
+        661.8915453375645
+      ],
+      "size": [
+        328.2029658115898,
+        82.8954302432553
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 282
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            289,
+            290
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "chatrlabs-qwen21-omni-turbo-8step-fp32.safetensors",
+        0.5
+      ],
+      "widgets_values_named": {
+        "lora_name": "chatrlabs-qwen21-omni-turbo-8step-fp32.safetensors",
+        "strength_model": 0.5
+      }
+    },
+    {
+      "id": 146,
+      "type": "Note",
+      "pos": [
+        697.8868454176737,
+        606.3537546036077
+      ],
+      "size": [
+        683.0595693851176,
+        1448.8767601765078
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "BAŞLARKEN ÖNEMLİ BİLGİLER #0",
+      "properties": {},
+      "widgets_values": [
+        "Merhaba, ben Kerem. Bu Workflow ComfyUI eğitiminin bir parçası olarak kullanıcılara kolaylık sağlaması amacıyla hazırlanmıştır. Lütfen aşağıdaki bilgilere göz atın:\n\nGİRİŞ:\nComfyUI eğitim videoları YouTube kanalımda mevcuttur. Temel eğitimi ve kavramları öğrendikten sonra kendinize göre özelleştirip kullanabilirsiniz.\n\nKULLANILAN MODELLER\n\nDIFFUSION MODEL: Qwen Image 2.1 INT8\nCLIP: Qwen 3 VL 8B Int8\nVAE: Qwen Image 2.1 Vae BF16\nTurbo Lora: Chatrlabs Qwen2.1 Omni Turbo 8Step\n\n---------- #ÖNEMLİ ----------\n\nEğer sahnede eksik bir şey varsa şöyle ilerleyin:\n\nModel linklerini internetten araştırıp bulunuz. Zaten HuggingFace üzerinden veya CivitAI üzerinden hepsini bulursunuz.\n\nComfyUI Manager kurulumunu Custom Node videosunda anlatmıştım. Manager üzerinden \"Channel: Default\" seçip \"Install Missing Custom Nodes\" yaparak eksik Node'ları kurabilirsiniz. Sonra yeniden başlatın.\n\nModel isimleri uyuşmayabilir, klavyeden R tuşuna basarak dosyaları güncelleyin. Sağ tarafta yeşil uyarı mesajı göreceksiniz. Artık kendi modelinizi \"unet_name\" kısmından \"clip_name\" kısmından ve \"vae_name\" kısmından seçin.\n\n4-Step veya 8-Step gibi Lora'lar kullanmanızı öneririm. Önce indirip klasöre ekleyin, sonra Lora düğümünü CTRL+B ile açarak listeden seçin.\n\nNormalde STEP Lora'sı kullanırsanız CFG: 1 ve Step sayısı da 4-6-8-10 falan olur süre kısalır. Ancak Lora ağırlığını 1.00 yerine 0.40 yapabilirsiniz. Bu durumda CFG 2 veya 3 olurken Step sayısını 15-20-30 gibi seçerek daha farklı sonuçlar alabilirsiniz ama süre uzar, deneyiniz.\n\nYouTube / Instagram: @vekerembey\n\nYapay zekayı etik, ahlaki ve yasal sınırlar çerçevesinde kullanınız.\n\nTeşekkürler."
+      ],
+      "widgets_values_named": {
+        "text": "Merhaba, ben Kerem. Bu Workflow ComfyUI eğitiminin bir parçası olarak kullanıcılara kolaylık sağlaması amacıyla hazırlanmıştır. Lütfen aşağıdaki bilgilere göz atın:\n\nGİRİŞ:\nComfyUI eğitim videoları YouTube kanalımda mevcuttur. Temel eğitimi ve kavramları öğrendikten sonra kendinize göre özelleştirip kullanabilirsiniz.\n\nKULLANILAN MODELLER\n\nDIFFUSION MODEL: Qwen Image 2.1 INT8\nCLIP: Qwen 3 VL 8B Int8\nVAE: Qwen Image 2.1 Vae BF16\nTurbo Lora: Chatrlabs Qwen2.1 Omni Turbo 8Step\n\n---------- #ÖNEMLİ ----------\n\nEğer sahnede eksik bir şey varsa şöyle ilerleyin:\n\nModel linklerini internetten araştırıp bulunuz. Zaten HuggingFace üzerinden veya CivitAI üzerinden hepsini bulursunuz.\n\nComfyUI Manager kurulumunu Custom Node videosunda anlatmıştım. Manager üzerinden \"Channel: Default\" seçip \"Install Missing Custom Nodes\" yaparak eksik Node'ları kurabilirsiniz. Sonra yeniden başlatın.\n\nModel isimleri uyuşmayabilir, klavyeden R tuşuna basarak dosyaları güncelleyin. Sağ tarafta yeşil uyarı mesajı göreceksiniz. Artık kendi modelinizi \"unet_name\" kısmından \"clip_name\" kısmından ve \"vae_name\" kısmından seçin.\n\n4-Step veya 8-Step gibi Lora'lar kullanmanızı öneririm. Önce indirip klasöre ekleyin, sonra Lora düğümünü CTRL+B ile açarak listeden seçin.\n\nNormalde STEP Lora'sı kullanırsanız CFG: 1 ve Step sayısı da 4-6-8-10 falan olur süre kısalır. Ancak Lora ağırlığını 1.00 yerine 0.40 yapabilirsiniz. Bu durumda CFG 2 veya 3 olurken Step sayısını 15-20-30 gibi seçerek daha farklı sonuçlar alabilirsiniz ama süre uzar, deneyiniz.\n\nYouTube / Instagram: @vekerembey\n\nYapay zekayı etik, ahlaki ve yasal sınırlar çerçevesinde kullanınız.\n\nTeşekkürler."
+      },
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 148,
+      "type": "TextEncodeQwenImage21",
+      "pos": [
+        2916.596042398699,
+        877.8787879720405
+      ],
+      "size": [
+        555.7294269081043,
+        306
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 285
+        },
+        {
+          "name": "images.image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 288
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 287
+        },
+        {
+          "name": "negative_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "negative_prompt"
+          },
+          "link": 286
+        },
+        {
+          "name": "images.image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "images.image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "images.image_4",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "images.image_5",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            283
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            284
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.36.0",
+        "Node name for S&R": "TextEncodeQwenImage21",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.8",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "",
+        "",
+        0
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "negative_prompt": "",
+        "resolution": 0
+      }
+    },
+    {
+      "id": 150,
+      "type": "DF_Text_Box",
+      "pos": [
+        2388.3026064638425,
+        655.0088867165431
+      ],
+      "size": [
+        495.5128897062542,
+        290.84551605026417
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            287
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "derfuu_comfyui_moddednodes",
+        "ver": "1.0.1",
+        "Node name for S&R": "DF_Text_Box",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "A professional, studio-quality portrait photograph of a 28-year-old Turkish woman with warm brown eyes, natural features, and a gentle, confident expression. She has styled dark hair and is wearing smart-casual professional attire, holds a rectangular sign with a black text \"@vekerembey\". \n\nLighting & Composition: \n- Professional three-point studio lighting with a soft key light, subtle fill light, and a gentle hair light to create depth.\n- Shot from the chest up, centered composition, direct eye contact with the camera.\n- Extremely sharp focus on the subject's face, with a shallow depth of field.\n\nBackground:\n- A solid, seamless, matte chroma-green background with no shadows, wrinkles, or gradients.\n\nTechnical Specifications: \n- Photorealistic, shot on an 85mm lens, f/1.8, high-resolution, commercial photography quality, highly detailed skin texture, natural color grading."
+      ],
+      "widgets_values_named": {
+        "Text": "A professional, studio-quality portrait photograph of a 28-year-old Turkish woman with warm brown eyes, natural features, and a gentle, confident expression. She has styled dark hair and is wearing smart-casual professional attire, holds a rectangular sign with a black text \"@vekerembey\". \n\nLighting & Composition: \n- Professional three-point studio lighting with a soft key light, subtle fill light, and a gentle hair light to create depth.\n- Shot from the chest up, centered composition, direct eye contact with the camera.\n- Extremely sharp focus on the subject's face, with a shallow depth of field.\n\nBackground:\n- A solid, seamless, matte chroma-green background with no shadows, wrinkles, or gradients.\n\nTechnical Specifications: \n- Photorealistic, shot on an 85mm lens, f/1.8, high-resolution, commercial photography quality, highly detailed skin texture, natural color grading."
+      },
+      "color": "#346434",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 151,
+      "type": "DF_Text_Box",
+      "pos": [
+        2386.695617934687,
+        995.6830910972054
+      ],
+      "size": [
+        495.7687315925223,
+        119.46018913766636
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            286
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "derfuu_comfyui_moddednodes",
+        "ver": "1.0.1",
+        "Node name for S&R": "DF_Text_Box",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.8"
+        }
+      },
+      "widgets_values": [
+        "worst quality, watermark, jpeg artifact"
+      ],
+      "widgets_values_named": {
+        "Text": "worst quality, watermark, jpeg artifact"
+      },
+      "color": "#af3535",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 153,
+      "type": "LoadImage",
+      "pos": [
+        2338.2305419105114,
+        1316.8953118607233
+      ],
+      "size": [
+        282.798828125,
+        314
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            291
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "kaffi.jpg",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "kaffi.jpg",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 154,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [
+        2344.848329128906,
+        1277.4292776150614
+      ],
+      "size": [
+        276.4927734375,
+        106
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 291
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            292
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "ImageScaleToTotalPixels"
+      },
+      "widgets_values": [
+        "nearest-exact",
+        1,
+        1
+      ],
+      "widgets_values_named": {
+        "upscale_method": "nearest-exact",
+        "megapixels": 1,
+        "resolution_steps": 1
+      }
+    },
+    {
+      "id": 155,
+      "type": "Note",
+      "pos": [
+        2768.5734125553104,
+        1321.3796274525773
+      ],
+      "size": [
+        307.2065794922171,
+        302.8988262569237
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "GÖRSEL DÜZENLEME",
+      "properties": {},
+      "widgets_values": [
+        "Görsel düzenlemek isterseniz görseli soldaki alana yükleyip yukarıdaki \"image\" girişine bağlayın. Prompt olarak da mevcudu silin ve düzenlemek istediğiniz şeyi İngilizce olarak yazın.\n\nÖNEMLİ: Görsel boyutlarını çıktıyla uyumlu yapmak için \"Çözünürlük\" kısmını ona göre seçin.\n\nÖrnek: \"Replace the white t-shirt to a red hoodie.\""
+      ],
+      "widgets_values_named": {
+        "text": "Görsel düzenlemek isterseniz görseli soldaki alana yükleyip yukarıdaki \"image\" girişine bağlayın. Prompt olarak da mevcudu silin ve düzenlemek istediğiniz şeyi İngilizce olarak yazın.\n\nÖNEMLİ: Görsel boyutlarını çıktıyla uyumlu yapmak için \"Çözünürlük\" kısmını ona göre seçin.\n\nÖrnek: \"Replace the white t-shirt to a red hoodie.\""
+      },
+      "color": "#006691",
+      "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 156,
+      "type": "Reroute",
+      "pos": [
+        2710.174079511153,
+        1209.922573827194
+      ],
+      "size": [
+        82,
+        26
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "",
+          "type": "*",
+          "link": 292
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "showOutputText": true,
+        "horizontal": false
+      }
+    }
+  ],
+  "links": [
+    [
+      264,
+      135,
+      0,
+      133,
+      0,
+      "INT"
+    ],
+    [
+      265,
+      135,
+      1,
+      133,
+      1,
+      "INT"
+    ],
+    [
+      266,
+      137,
+      1,
+      134,
+      0,
+      "LATENT"
+    ],
+    [
+      267,
+      130,
+      0,
+      134,
+      1,
+      "VAE"
+    ],
+    [
+      271,
+      136,
+      0,
+      137,
+      3,
+      "SAMPLER"
+    ],
+    [
+      272,
+      138,
+      0,
+      137,
+      4,
+      "SIGMAS"
+    ],
+    [
+      273,
+      133,
+      0,
+      137,
+      5,
+      "LATENT"
+    ],
+    [
+      282,
+      127,
+      0,
+      145,
+      0,
+      "MODEL"
+    ],
+    [
+      283,
+      148,
+      0,
+      137,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      284,
+      148,
+      1,
+      137,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      285,
+      129,
+      0,
+      148,
+      0,
+      "CLIP"
+    ],
+    [
+      286,
+      151,
+      0,
+      148,
+      4,
+      "STRING"
+    ],
+    [
+      287,
+      150,
+      0,
+      148,
+      3,
+      "STRING"
+    ],
+    [
+      288,
+      130,
+      0,
+      148,
+      2,
+      "VAE"
+    ],
+    [
+      289,
+      145,
+      0,
+      137,
+      0,
+      "MODEL"
+    ],
+    [
+      290,
+      145,
+      0,
+      138,
+      0,
+      "MODEL"
+    ],
+    [
+      275,
+      134,
+      0,
+      139,
+      0,
+      "IMAGE"
+    ],
+    [
+      291,
+      153,
+      0,
+      154,
+      0,
+      "IMAGE"
+    ],
+    [
+      292,
+      154,
+      0,
+      156,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 16,
+      "title": "Models (AI Modeli) #1",
+      "bounding": [
+        1459.2402727964568,
+        582.3795761783585,
+        434.9748693086823,
+        481.16582225980767
+      ],
+      "color": "#b58b2a",
+      "flags": {}
+    },
+    {
+      "id": 17,
+      "title": "Prompt Bölümü #2",
+      "bounding": [
+        2372.39636449057,
+        581.7458084191389,
+        525.4338292300114,
+        554.5817897321908
+      ],
+      "color": "#8AA",
+      "flags": {}
+    },
+    {
+      "id": 18,
+      "title": "Sampler (Örnekleyici) #4",
+      "bounding": [
+        3483.8303186527105,
+        562.975988634119,
+        389.4266456197479,
+        924.0386474146553
+      ],
+      "color": "#8AA",
+      "flags": {}
+    },
+    {
+      "id": 19,
+      "title": "Image Size (Çözünürlük) #3",
+      "bounding": [
+        2909.404165479462,
+        586.3280533833947,
+        315.67392216605936,
+        242.56392797456232
+      ],
+      "color": "#444",
+      "flags": {}
+    },
+    {
+      "id": 20,
+      "title": "Save Image (Görseli Kaydet) #5",
+      "bounding": [
+        3880.198912354099,
+        565.7219044357296,
+        602.4107029923975,
+        601.4037313284032
+      ],
+      "color": "#a1309b",
+      "flags": {}
+    },
+    {
+      "id": 21,
+      "title": "Loras (LoRa Yükleme - Opsiyonel)",
+      "bounding": [
+        1917.9104671460732,
+        577.8827908879515,
+        414.1726168652808,
+        484.4406783947869
+      ],
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.762776844438561,
+      "offset": [
+        -1405.9771214000164,
+        -272.06392674145735
+      ]
+    },
+    "frontendVersion": "1.59.11",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "137": 1
+  }
+}
