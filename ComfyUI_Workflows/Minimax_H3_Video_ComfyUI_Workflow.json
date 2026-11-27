@@ -1,8 +1,8 @@
 {
   "id": "42e71908-5b55-475c-8d9e-169756512d6d",
   "revision": 0,
-  "last_node_id": 59,
-  "last_link_id": 86,
+  "last_node_id": 61,
+  "last_link_id": 105,
   "nodes": [
     {
       "id": 1,
@@ -66,7 +66,7 @@
           "type": "CLIP",
           "slot_index": 0,
           "links": [
-            33
+            96
           ]
         }
       ],
@@ -109,9 +109,9 @@
           "type": "VAE",
           "slot_index": 0,
           "links": [
-            34,
             60,
-            77
+            77,
+            97
           ]
         }
       ],
@@ -223,7 +223,7 @@
           "name": "STRING",
           "type": "STRING",
           "links": [
-            36
+            99
           ]
         }
       ],
@@ -250,8 +250,8 @@
       "id": 11,
       "type": "ResolutionSelector",
       "pos": [
-        3837.424384881803,
-        602.9269532386451
+        3841.8645348483574,
+        597.7467782776648
       ],
       "size": [
         312.2515411989898,
@@ -268,14 +268,14 @@
           "name": "width",
           "type": "INT",
           "links": [
-            37
+            100
           ]
         },
         {
           "name": "height",
           "type": "INT",
           "links": [
-            38
+            101
           ]
         }
       ],
@@ -290,12 +290,12 @@
         }
       },
       "widgets_values": [
-        "4:3 (Standard)",
+        "2:3 (Portrait Photo)",
         0.37,
         32
       ],
       "widgets_values_named": {
-        "aspect_ratio": "4:3 (Standard)",
+        "aspect_ratio": "2:3 (Portrait Photo)",
         "megapixels": 0.37,
         "multiple": 32
       },
@@ -349,8 +349,8 @@
       "id": 15,
       "type": "ImageScaleToTotalPixels",
       "pos": [
-        2647.107456917553,
-        1192.0539755607715
+        2653.678268288043,
+        1188.5158463612768
       ],
       "size": [
         275.0506740764348,
@@ -440,9 +440,9 @@
           "name": "VAE",
           "type": "VAE",
           "links": [
-            35,
             59,
-            78
+            78,
+            98
           ]
         }
       ],
@@ -573,8 +573,8 @@
       "id": 25,
       "type": "ComfyMathExpression",
       "pos": [
-        2856.3196207337637,
-        1006.2102936833692
+        2862.9553820474216,
+        1004.9504164201328
       ],
       "size": [
         313.6417629417697,
@@ -610,7 +610,7 @@
           "type": "INT",
           "links": [
             58,
-            65
+            102
           ]
         },
         {
@@ -635,190 +635,6 @@
       "widgets_values_named": {
         "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
       }
-    },
-    {
-      "id": 26,
-      "type": "MiniMaxH3ReferenceToVideo",
-      "pos": [
-        3836.9956950479636,
-        801.1459952239949
-      ],
-      "size": [
-        316.57276423590883,
-        444
-      ],
-      "flags": {},
-      "order": 25,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "clip",
-          "type": "CLIP",
-          "link": 33
-        },
-        {
-          "name": "vae",
-          "shape": 7,
-          "type": "VAE",
-          "link": 34
-        },
-        {
-          "name": "audio_vae",
-          "shape": 7,
-          "type": "VAE",
-          "link": 35
-        },
-        {
-          "label": "ref_image_0",
-          "name": "ref_images.ref_image_0",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": null
-        },
-        {
-          "label": "ref_video_0",
-          "name": "ref_videos.ref_video_0",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": null
-        },
-        {
-          "label": "ref_video_audio_0",
-          "name": "ref_video_audios.ref_video_audio_0",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": null
-        },
-        {
-          "label": "ref_audio_0",
-          "name": "ref_audios.ref_audio_0",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": null
-        },
-        {
-          "name": "prompt",
-          "type": "STRING",
-          "widget": {
-            "name": "prompt"
-          },
-          "link": 36
-        },
-        {
-          "name": "width",
-          "type": "INT",
-          "widget": {
-            "name": "width"
-          },
-          "link": 37
-        },
-        {
-          "name": "height",
-          "type": "INT",
-          "widget": {
-            "name": "height"
-          },
-          "link": 38
-        },
-        {
-          "name": "length",
-          "type": "INT",
-          "widget": {
-            "name": "length"
-          },
-          "link": 65
-        },
-        {
-          "name": "ref_images.ref_image_1",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": null
-        },
-        {
-          "name": "ref_images.ref_image_2",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": null
-        },
-        {
-          "name": "ref_videos.ref_video_1",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": null
-        },
-        {
-          "name": "ref_video_audios.ref_video_audio_1",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": null
-        },
-        {
-          "name": "ref_video_audios.ref_video_audio_2",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": null
-        },
-        {
-          "name": "ref_audios.ref_audio_1",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": null
-        },
-        {
-          "name": "ref_audios.ref_audio_2",
-          "shape": 7,
-          "type": "AUDIO",
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "name": "positive",
-          "type": "CONDITIONING",
-          "links": [
-            52,
-            76
-          ]
-        },
-        {
-          "name": "LATENT",
-          "type": "LATENT",
-          "links": [
-            53
-          ]
-        }
-      ],
-      "properties": {
-        "cnr_id": "comfy-core",
-        "ver": "0.33.0",
-        "Node name for S&R": "MiniMaxH3ReferenceToVideo",
-        "ue_properties": {
-          "widget_ue_connectable": {
-            "prompt": true,
-            "width": true,
-            "height": true,
-            "length": true
-          },
-          "version": "7.8",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "widgets_values": [
-        "",
-        864,
-        480,
-        124,
-        "match"
-      ],
-      "widgets_values_named": {
-        "prompt": "",
-        "width": 864,
-        "height": 480,
-        "length": 124,
-        "ref_image_size": "match"
-      },
-      "color": "#322",
-      "bgcolor": "#533"
     },
     {
       "id": 27,
@@ -856,10 +672,10 @@
         }
       },
       "widgets_values": [
-        6
+        5
       ],
       "widgets_values_named": {
-        "value": 6
+        "value": 5
       },
       "color": "#af3535",
       "bgcolor": "rgba(24,24,27,.9)"
@@ -900,11 +716,11 @@
         }
       },
       "widgets_values": [
-        1997150080197,
+        644045999917012,
         "randomize"
       ],
       "widgets_values_named": {
-        "noise_seed": 1997150080197,
+        "noise_seed": 644045999917012,
         "control_after_generate": "randomize"
       }
     },
@@ -931,7 +747,7 @@
         {
           "name": "conditioning",
           "type": "CONDITIONING",
-          "link": 52
+          "link": 104
         }
       ],
       "outputs": [
@@ -1051,8 +867,8 @@
       "id": 32,
       "type": "ManualSigmas",
       "pos": [
-        4193.719938820555,
-        1222.6196731119273
+        4178.430166208452,
+        1236.6862639150631
       ],
       "size": [
         375.54400000000004,
@@ -1090,8 +906,8 @@
       "id": 33,
       "type": "ModelPreviewOverrideKJ",
       "pos": [
-        4573.717204777949,
-        849.0725236280675
+        4584.1706297393675,
+        836.5943243639372
       ],
       "size": [
         400.2427633461268,
@@ -1205,7 +1021,7 @@
         {
           "name": "latent_image",
           "type": "LATENT",
-          "link": 53
+          "link": 103
         }
       ],
       "outputs": [
@@ -1270,7 +1086,7 @@
           "name": "VIDEO",
           "type": "VIDEO",
           "links": [
-            85
+            93
           ]
         }
       ],
@@ -1354,12 +1170,12 @@
       "id": 37,
       "type": "SaveVideo",
       "pos": [
-        5148.742006037666,
-        626.8403568706937
+        5106.790024624866,
+        625.5293574515437
       ],
       "size": [
         1126.2529310720493,
-        923.9227194647652
+        1811.3793966080739
       ],
       "flags": {},
       "order": 39,
@@ -1368,7 +1184,7 @@
         {
           "name": "video",
           "type": "VIDEO",
-          "link": 85
+          "link": 93
         }
       ],
       "outputs": [
@@ -1571,12 +1387,12 @@
       },
       "widgets_values": [
         "nearest-exact",
-        0.5,
+        0.6,
         1
       ],
       "widgets_values_named": {
         "upscale_method": "nearest-exact",
-        "megapixels": 0.5,
+        "megapixels": 0.6,
         "resolution_steps": 1
       }
     },
@@ -1798,9 +1614,7 @@
           "version": "7.8",
           "input_ue_unconnectable": {}
         }
-      },
-      "widgets_values": [],
-      "widgets_values_named": {}
+      }
     },
     {
       "id": 48,
@@ -1810,7 +1624,7 @@
         1897.4081967422821
       ],
       "size": [
-        266.579898552601,
+        263.9216497175187,
         58
       ],
       "flags": {},
@@ -2108,7 +1922,7 @@
         {
           "name": "conditioning",
           "type": "CONDITIONING",
-          "link": 76
+          "link": 105
         }
       ],
       "outputs": [
@@ -2135,8 +1949,8 @@
       "id": 54,
       "type": "LTXVSeparateAVLatent",
       "pos": [
-        4232.5157732833195,
-        1694.521573225267
+        4234.183748477371,
+        1692.8535980312179
       ],
       "size": [
         286.836067965115,
@@ -2306,6 +2120,134 @@
       },
       "color": "#008181",
       "bgcolor": "rgba(24,24,27,.9)"
+    },
+    {
+      "id": 61,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        3836.948414666579,
+        792.9528531746331
+      ],
+      "size": [
+        317.7645818896831,
+        444.63448314517905
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 96
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 97
+        },
+        {
+          "name": "audio_vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 98
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 99
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 100
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 101
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "widget": {
+            "name": "length"
+          },
+          "link": 102
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            104,
+            105
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            103
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "",
+        1344,
+        768,
+        124,
+        "match"
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "width": 1344,
+        "height": 768,
+        "length": 124,
+        "ref_image_size": "match"
+      },
+      "color": "#c09430",
+      "bgcolor": "rgba(24,24,27,.9)"
     }
   ],
   "links": [
@@ -2324,54 +2266,6 @@
       24,
       0,
       "MODEL"
-    ],
-    [
-      33,
-      2,
-      0,
-      26,
-      0,
-      "CLIP"
-    ],
-    [
-      34,
-      3,
-      0,
-      26,
-      1,
-      "VAE"
-    ],
-    [
-      35,
-      22,
-      0,
-      26,
-      2,
-      "VAE"
-    ],
-    [
-      36,
-      8,
-      0,
-      26,
-      7,
-      "STRING"
-    ],
-    [
-      37,
-      11,
-      0,
-      26,
-      8,
-      "INT"
-    ],
-    [
-      38,
-      11,
-      1,
-      26,
-      9,
-      "INT"
     ],
     [
       42,
@@ -2446,22 +2340,6 @@
       "LATENT"
     ],
     [
-      52,
-      26,
-      0,
-      29,
-      1,
-      "CONDITIONING"
-    ],
-    [
-      53,
-      26,
-      1,
-      34,
-      4,
-      "LATENT"
-    ],
-    [
       54,
       40,
       0,
@@ -2492,14 +2370,6 @@
       44,
       0,
       "IMAGE"
-    ],
-    [
-      58,
-      25,
-      1,
-      33,
-      3,
-      "INT"
     ],
     [
       59,
@@ -2548,14 +2418,6 @@
       6,
       0,
       "MODEL"
-    ],
-    [
-      65,
-      25,
-      1,
-      26,
-      10,
-      "INT"
     ],
     [
       66,
@@ -2622,36 +2484,12 @@
       "LATENT"
     ],
     [
-      40,
-      27,
-      0,
-      25,
-      0,
-      "FLOAT"
-    ],
-    [
-      70,
-      54,
-      0,
-      49,
-      0,
-      "LATENT"
-    ],
-    [
       75,
       6,
       0,
       53,
       0,
       "MODEL"
-    ],
-    [
-      76,
-      26,
-      0,
-      53,
-      1,
-      "CONDITIONING"
     ],
     [
       77,
@@ -2702,12 +2540,116 @@
       "SAMPLER"
     ],
     [
-      85,
+      58,
+      25,
+      1,
+      33,
+      3,
+      "INT"
+    ],
+    [
+      40,
+      27,
+      0,
+      25,
+      0,
+      "FLOAT"
+    ],
+    [
+      70,
+      54,
+      0,
+      49,
+      0,
+      "LATENT"
+    ],
+    [
+      93,
       35,
       0,
       37,
       0,
       "VIDEO"
+    ],
+    [
+      96,
+      2,
+      0,
+      61,
+      0,
+      "CLIP"
+    ],
+    [
+      97,
+      3,
+      0,
+      61,
+      1,
+      "VAE"
+    ],
+    [
+      98,
+      22,
+      0,
+      61,
+      2,
+      "VAE"
+    ],
+    [
+      99,
+      8,
+      0,
+      61,
+      7,
+      "STRING"
+    ],
+    [
+      100,
+      11,
+      0,
+      61,
+      8,
+      "INT"
+    ],
+    [
+      101,
+      11,
+      1,
+      61,
+      9,
+      "INT"
+    ],
+    [
+      102,
+      25,
+      1,
+      61,
+      10,
+      "INT"
+    ],
+    [
+      103,
+      61,
+      1,
+      34,
+      4,
+      "LATENT"
+    ],
+    [
+      104,
+      61,
+      0,
+      29,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      105,
+      61,
+      0,
+      53,
+      1,
+      "CONDITIONING"
     ]
   ],
   "groups": [
@@ -2822,10 +2764,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.6303940863128504,
+      "scale": 0.6934334949441439,
       "offset": [
-        -2423.3525647606657,
-        -19.94896607220578
+        -2954.3370125090637,
+        -16.900138035688865
       ]
     },
     "frontendVersion": "1.59.11",
@@ -2834,5 +2776,8 @@
     "VHS_MetadataImage": true,
     "VHS_KeepIntermediate": true
   },
-  "version": 0.4
+  "version": 0.4,
+  "seed_widgets": {
+    "28": 0
+  }
 }
